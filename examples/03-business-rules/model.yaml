@@ -1,0 +1,57 @@
+elements:
+  - id: product
+    type: Concept
+    name: 商品
+    definition: 企业用于采购、库存、销售和经营管理的业务对象。
+  - id: product.code
+    type: Attribute
+    name: 商品编码
+    definition: 用于识别商品的业务编码。
+    properties:
+      data_type: String
+      required: true
+  - id: product.status
+    type: Attribute
+    name: 商品状态
+    definition: 表示商品当前业务生命周期状态的属性。
+    properties:
+      data_type: BusinessStatus
+      required: true
+  - id: rule.product-code-unique
+    type: Rule
+    name: 商品编码唯一性
+    definition: 商品编码在同一企业范围内不得重复。
+    expression:
+      kind: unique_by
+      dataset: products
+      fields: [enterprise_id, code]
+  - id: rule.product-status-transition
+    type: Rule
+    name: 商品状态转换规则
+    definition: 商品状态只能按照已批准的业务状态转换路径变化。
+    expression:
+      kind: allowed_transitions
+      entity: product
+      state_field: status
+      transitions:
+        - [draft, active]
+        - [active, suspended]
+        - [suspended, active]
+        - [active, discontinued]
+relations:
+  - id: product.has-code
+    type: has-attribute
+    source: product
+    target: product.code
+  - id: product.has-status
+    type: has-attribute
+    source: product
+    target: product.status
+  - id: rule.product-code-unique.governs-product
+    type: governs
+    source: rule.product-code-unique
+    target: product
+  - id: rule.product-status-transition.governs-status
+    type: governs
+    source: rule.product-status-transition
+    target: product.status

@@ -1,0 +1,14 @@
+repository:
+  id: enterprise-business
+  name: Enterprise Business Knowledge
+  version: 1.0.0
+sbkm:
+  schema_version: '0.3'
+  metamodel: knowledge/metamodel/sbkm.yaml
+roots:
+  contexts: knowledge/contexts
+  models: knowledge/models
+  modules: knowledge/modules
+workspaces:
+  engineering: engineering
+  documentation: docs

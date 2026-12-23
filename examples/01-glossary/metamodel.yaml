@@ -1,0 +1,21 @@
+schema_version: '0.3'
+types:
+- id: Concept
+  kind: element
+- id: categorized-as
+  kind: relation
+  source_types:
+  - Concept
+  target_types:
+  - Concept
+  cardinality:
+    source:
+      min: 0
+      max: '*'
+    target:
+      min: 0
+      max: '*'
+metamodel:
+  id: 01-glossary
+  name: 01 Glossary
+  version: '0.3'

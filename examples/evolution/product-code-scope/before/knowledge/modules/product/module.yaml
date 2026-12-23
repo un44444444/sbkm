@@ -1,0 +1,10 @@
+id: module.product
+name: 商品知识模块
+description: 组织商品、商品属性及相关规则。
+elements:
+- product
+- product.code
+- product.name
+- product.status
+- rule.product-code-unique
+- rule.product-status-transition

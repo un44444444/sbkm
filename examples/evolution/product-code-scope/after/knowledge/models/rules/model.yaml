@@ -1,0 +1,42 @@
+elements:
+- id: rule.product-code-unique
+  type: Rule
+  name: 商品编码唯一性
+  definition: 商品编码在同一企业、同一商品管理范围内不得重复；不同商品管理范围可以使用相同编码。
+  expression:
+    kind: unique_by
+    dataset: products
+    fields:
+    - enterprise_id
+    - management_scope_id
+    - code
+- id: rule.product-status-transition
+  type: Rule
+  name: 商品状态转换规则
+  definition: 商品状态只能按照已批准的业务状态转换路径变化。
+  expression:
+    kind: allowed_transitions
+    entity: product
+    state_field: status
+    transitions:
+    - - draft
+      - active
+    - - active
+      - suspended
+    - - suspended
+      - active
+    - - active
+      - discontinued
+relations:
+- id: rule.product-code-unique.governs-product-code
+  type: governs
+  source: rule.product-code-unique
+  target: product.code
+- id: rule.product-status-transition.governs-status
+  type: governs
+  source: rule.product-status-transition
+  target: product.status
+- id: rule.product-code-unique.governs-product
+  type: governs
+  source: rule.product-code-unique
+  target: product

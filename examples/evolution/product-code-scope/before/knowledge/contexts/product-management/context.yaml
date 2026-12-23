@@ -1,0 +1,10 @@
+id: context.product-management
+name: 商品管理
+description: 企业商品主数据及其管理活动的业务语境。
+elements:
+- product
+- product-category
+- supplier
+- product.code
+- product.name
+- product.status

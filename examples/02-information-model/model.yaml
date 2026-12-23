@@ -1,0 +1,55 @@
+elements:
+  - id: product
+    type: Concept
+    name: 商品
+    definition: 企业用于采购、库存、销售和经营管理的业务对象。
+  - id: product-category
+    type: Concept
+    name: 商品分类
+    definition: 企业用于组织和管理商品的业务分类体系。
+  - id: supplier
+    type: Concept
+    name: 供应商
+    definition: 向企业提供商品或相关服务的业务主体。
+  - id: product.code
+    type: Attribute
+    name: 商品编码
+    definition: 用于识别商品的业务编码。
+    properties:
+      data_type: String
+      required: true
+  - id: product.name
+    type: Attribute
+    name: 商品名称
+    definition: 商品在企业业务活动中使用的名称。
+    properties:
+      data_type: String
+      required: true
+  - id: product.status
+    type: Attribute
+    name: 商品状态
+    definition: 表示商品当前业务生命周期状态的属性。
+    properties:
+      data_type: BusinessStatus
+      required: true
+relations:
+  - id: product.has-code
+    type: has-attribute
+    source: product
+    target: product.code
+  - id: product.has-name
+    type: has-attribute
+    source: product
+    target: product.name
+  - id: product.has-status
+    type: has-attribute
+    source: product
+    target: product.status
+  - id: product.belongs-to-category
+    type: belongs-to
+    source: product
+    target: product-category
+  - id: product.supplied-by
+    type: supplied-by
+    source: product
+    target: supplier

@@ -1,0 +1,18 @@
+elements:
+  - id: product
+    type: Concept
+    name: 商品
+    definition: 企业用于采购、库存、销售和经营管理的业务对象。
+  - id: product-category
+    type: Concept
+    name: 商品分类
+    definition: 企业用于组织和管理商品的业务分类体系。
+  - id: supplier
+    type: Concept
+    name: 供应商
+    definition: 向企业提供商品或相关服务的业务主体。
+relations:
+  - id: product.category-classification
+    type: categorized-as
+    source: product
+    target: product-category

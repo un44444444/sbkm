@@ -1,0 +1,50 @@
+cases:
+- id: unique-rejects-same-code-across-management-scopes-under-old-rule
+  rule: rule.product-code-unique
+  expected: false
+  datasets:
+    products:
+    - enterprise_id: A
+      management_scope_id: retail
+      code: P001
+    - enterprise_id: A
+      management_scope_id: wholesale
+      code: P001
+- id: unique-allows-same-code-across-enterprises-under-old-rule
+  rule: rule.product-code-unique
+  expected: true
+  datasets:
+    products:
+    - enterprise_id: A
+      management_scope_id: retail
+      code: P001
+    - enterprise_id: B
+      management_scope_id: retail
+      code: P001
+- id: unique-rejects-duplicate-in-same-enterprise
+  rule: rule.product-code-unique
+  expected: false
+  datasets:
+    products:
+    - enterprise_id: A
+      code: P001
+    - enterprise_id: A
+      code: P001
+- id: status-allows-approved-transition
+  rule: rule.product-status-transition
+  expected: true
+  datasets:
+    transitions:
+      product:
+      - from: draft
+        to: active
+      - from: active
+        to: suspended
+- id: status-rejects-unapproved-transition
+  rule: rule.product-status-transition
+  expected: false
+  datasets:
+    transitions:
+      product:
+      - from: draft
+        to: discontinued
